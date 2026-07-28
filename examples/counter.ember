@@ -1,0 +1,3 @@
+let make_counter = fn() { let c = 0  return fn() { c = c + 1  return c } }
+let next = make_counter()
+print(next())  print(next())  print(next())

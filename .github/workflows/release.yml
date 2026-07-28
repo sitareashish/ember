@@ -1,0 +1,16 @@
+name: release
+on: { push: { tags: ["v*"] } }
+jobs:
+  matrix:
+    strategy:
+      matrix: { cc: [gcc, clang], build: [Debug, Release] }
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build & test
+        run: |
+          cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=${{ matrix.build }}
+          cmake --build build
+          ctest --test-dir build --output-on-failure
+      - name: Differential fuzz
+        run: RC_PARAMS="max_success=5000" ./build/fuzz
