@@ -1,4 +1,4 @@
-# 🔥 Ember
+#  Ember
 
 A small, fast, **bytecode-compiled** programming language implemented from scratch in modern **C++20** — lexer, Pratt parser, single-pass compiler, stack VM with **closures**, and a precise **mark-sweep garbage collector**. Verified by **differential fuzzing** against a Python reference and benchmarked with Google Benchmark.
 
