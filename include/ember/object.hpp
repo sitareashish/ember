@@ -24,3 +24,22 @@ struct ObjFunction : Obj {
 inline ObjFunction* as_function(Value v) { return reinterpret_cast<ObjFunction*>(v.obj); }
 
 }  // namespace ember
+
+namespace ember {
+
+struct ObjUpvalue : Obj {
+    Value*      location;         // points into the stack while open
+    Value       closed;           // holds the value once closed
+    ObjUpvalue* next_open = nullptr;
+    ObjUpvalue() { type = ObjType::UPVALUE; }
+};
+
+struct ObjClosure : Obj {
+    ObjFunction* fn = nullptr;
+    std::vector<ObjUpvalue*> upvalues;
+    explicit ObjClosure(ObjFunction* f) : fn(f) { type = ObjType::CLOSURE; }
+};
+
+inline ObjClosure* as_closure(Value v) { return reinterpret_cast<ObjClosure*>(v.obj); }
+
+}  // namespace ember
